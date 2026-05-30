@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 class ConverterApp:
-    """GUI application for converting between single-letter amino acid sequences and DNA sequences (ATCG)."""
 
     # Standard genetic code: codon -> one-letter amino acid (stop codons -> '*')
     CODON_TO_AA = {
@@ -25,7 +24,7 @@ class ConverterApp:
     }
 
     # Mapping from single-letter amino acid to a representative DNA codon.
-    # Used when converting AA -> DNA.
+    # Converts AA -> DNA.
     AA_TO_DNA = {
         'A':'GCT', 'C':'TGT', 'D':'GAT', 'E':'GAA',
         'F':'TTT', 'G':'GGT', 'H':'CAT', 'I':'ATT',
@@ -69,7 +68,7 @@ class ConverterApp:
         aa_to_dna_frame.pack(fill=tk.BOTH, expand=True, pady=(0,10))
 
         # AA sequence entry
-        ttk.Label(aa_to_dna_frame, text="Amino Acid Sequence (single-letter):").grid(row=0, column=0, sticky=tk.W, pady=(0,5))
+        ttk.Label(aa_to_dna_frame, text="Amino Acid Sequence:").grid(row=0, column=0, sticky=tk.W, pady=(0,5))
         aa_entry = ttk.Entry(aa_to_dna_frame, textvariable=self.aa_seq, width=50, font=("Courier", 10))
         aa_entry.grid(row=1, column=0, columnspan=3, sticky=tk.W+tk.E, pady=(0,10))
 
@@ -199,7 +198,6 @@ class ConverterApp:
             if aa == '*':
                 aa_list.append('*')
                 stop_encountered = True
-                # Optionally break at stop? We'll include '*' and continue to show all stops.
             else:
                 aa_list.append(aa)
 
